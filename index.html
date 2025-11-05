@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIPANDU ASN | Sistem Pencatatan Administrasi Pegawai Terpadu</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<nav id="sidebar">
+  <button class="active" onclick="showTab('menu')">🏠 Menu Utama</button>
+  <button onclick="showTab('pegawai')">👩‍💼 Data Pegawai</button>
+  <button onclick="showTab('riwayatPangkat')">📈 Kenaikan Pangkat</button>
+  <button onclick="showTab('riwayatKgb')">💰 KGB</button>
+  <button onclick="showTab('pensiun')">🎯 Pensiun</button>
+  <button onclick="showTab('pengingat')">⏰ Pengingat</button>
+  <button onclick="showTab('pengaturan')">⚙️ Pengaturan</button>
+</nav>
+
+<div id="mainContent">
+  <header>
+    <button id="toggleSidebar" title="Sembunyikan/Tampilkan Menu">☰</button>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/User-avatar.svg" alt="Logo SIPANDU" />
+    <div class="title-container">
+      <h1>SIPANDU ASN</h1>
+      <small>Sistem Informasi Pegawai Terpadu ASN</small>
+    </div>
+    <button id="toggleMode" onclick="toggleMode()">🌙 Mode Gelap</button>
+  </header>
+
+  <main id="content" class="fade">
+    <section id="menu" class="active">
+      <div class="card">
+        <h2>🔔 Notifikasi Penting Hari Ini</h2>
+        <div id="notifContainer"></div>
+      </div>
+    </section>
+
+    <section id="pegawai">
+      <div class="card">
+        <h2>📋 Data Pegawai</h2>
+        <form id="pegawaiForm">
+          <input type="text" id="nama" placeholder="Nama" required />
+          <input type="text" id="nip" placeholder="NIP" required />
+          <input type="date" id="tglLahir" required />
+          <input type="text" id="jabatan" placeholder="Jabatan" required />
+          <input type="text" id="pangkat" placeholder="Pangkat" required />
+          <input type="date" id="tmtPangkat" required />
+          <input type="date" id="tmtKgb" required />
+          <input type="text" id="noTelepon" placeholder="No. Telepon (WhatsApp)" />
+          <input type="hidden" id="editingIndex" value="-1" />
+          <button type="submit" id="submitBtn" class="small">Tambah</button>
+          <button type="button" class="small ghost" onclick="resetForm()">Bersihkan</button>
+        </form>
+        <br />
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>NIP</th>
+              <th>Tgl Lahir</th>
+              <th>Jabatan</th>
+              <th>Pangkat</th>
+              <th>TMT Pangkat</th>
+              <th>TMT KGB</th>
+              <th>No. Telepon</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="pegawaiTabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="riwayatPangkat">
+      <div class="card">
+        <h2>📈 Riwayat Kenaikan Pangkat</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Pangkat Lama</th>
+              <th>Pangkat Baru</th>
+              <th>TMT</th>
+              <th>Berkas PDF</th>
+            </tr>
+          </thead>
+          <tbody id="pangkatTabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="riwayatKgb">
+      <div class="card">
+        <h2>💰 Riwayat KGB</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>TMT Lama</th>
+              <th>TMT Baru</th>
+              <th>Berkas PDF</th>
+            </tr>
+          </thead>
+          <tbody id="kgbTabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pensiun">
+      <div class="card">
+        <h2>🎯 Daftar Pegawai Mendekati atau Sudah Pensiun</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>NIP</th>
+              <th>Tanggal Lahir</th>
+              <th>Usia</th>
+              <th>Status</th>
+              <th>No. Telepon</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="pensiunTabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pengingat">
+      <div class="card">
+        <h2>⏰ Daftar Pengingat</h2>
+        <ul id="reminderList"></ul>
+      </div>
+    </section>
+
+    <section id="pengaturan">
+      <div class="card">
+        <h2>⚙️ Pengaturan</h2>
+        <button onclick="exportExcel()">📤 Ekspor ke Excel</button>
+        <button onclick="document.getElementById('importExcel').click()">📥 Impor dari Excel</button>
+        <input type="file" id="importExcel" accept=".xlsx,.xls" style="display:none" onchange="importExcel(event)">
+        <button onclick="resetData()" class="btn-danger">🗑️ Hapus Semua Data</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* SIPANDU ASN Styles */
+:root {
+  --primary: #007b83;
+  --primary-dark: #005f64;
+  --accent: #e0f2f1;
+  --bg: #f8fbfb;
+  --text: #333;
+  --card-bg: #fff;
+  --table-border: #ddd;
+}
+body.dark {
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --text: #eee;
+  --table-border: #333;
+  --accent: #1b2a2b;
+}
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color: var(--text);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary);
+  color: #fff;
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+header img {
+  width: 45px;
+  border-radius: 6px;
+}
+nav {
+  width: 220px;
+  background: var(--accent);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 10px;
+  gap: 10px;
+  border-right: 1px solid var(--table-border);
+  transition: all 0.3s ease;
+}
+nav.hidden {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+nav button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+nav button:hover {
+  transform: scale(1.03);
+  background: var(--primary-dark);
+}
+#mainContent {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  animation: fadeIn 0.6s ease;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(10px);}
+  to {opacity:1; transform: translateY(0);}
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+th, td {
+  border: 1px solid var(--table-border);
+  padding: 8px;
+  text-align: center;
+}
+th {
+  background: var(--primary);
+  color: white;
+}
+tr:hover {
+  background: rgba(0, 123, 131, 0.08);
+  transition: background 0.2s;
+}
+button.small {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+button.small:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+.fade section {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.fade section.active {
+  opacity: 1;
+}
